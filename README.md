@@ -3,33 +3,18 @@ JustOpenedLetsStart (JOLS) Is a template manager so you can start coding your pr
 
 # Designed for windows
 
-## Starter templates
+## Static HTML starter
 
-Install the local project with `py -m pip install -e .`. Then run a template
-command in the directory where you want its files created:
+Run this in the
+directory where you want the starter files created:
 
 ```text
 jols --statichtml .
-jols --node .
-jols --react .
-jols --rust .
-jols --cpp .
-jols --c .
-jols --python .
-jols --lua .
-jols --github .
 ```
 
-Each command creates a small starter for that technology. React projects use
-Vite; C and C++ projects use CMake; `--github` adds issue and pull request
-templates. For Node.js, `--nodejs` is an alias for `--node`; for C++,
-`--cxx` is an alias for `--cpp`.
-
-The static HTML template creates `index.html`, `css/style.css`,
-`js/script.js`, and an `images` folder. Existing files are left untouched.
-Replace `.` with another path to create the starter elsewhere. Run
-`jols --help` to see the available options.
-Run `jols -v` to print the installed version.
+It creates `index.html`, `css/style.css`, `js/script.js`, an `images` folder,
+and a favicon. Existing files are left untouched. Replace `.` with another
+path to create the starter elsewhere. Run `jols -v` to print the version.
 
 The GitHub Actions workflow runs tests for pull requests and published
 releases, then builds and checks the package. On a published release it also
@@ -52,3 +37,11 @@ pip install jols
    `release-checks.yml`, and environment `pypi`.
 3. Publish a GitHub Release with the tag `v1.0`. The workflow tests and builds
    the package, then publishes it to PyPI using OIDC.
+
+### Template source layout
+
+The static starter files live in `jols/jols/templates/statichtml/` and keep
+the same folder structure users receive. To add another template, add its
+files under `templates/`, register the directory in `TEMPLATES`, and add its
+CLI option in `jols/jols/jols.py`. `MANIFEST.in` includes template files in
+distributions.

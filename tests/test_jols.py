@@ -19,27 +19,6 @@ class TemplateCliTests(unittest.TestCase):
                 self.assertEqual(exception.exception.code, 0)
                 self.assertEqual(output.getvalue(), "jols 1.0\n")
 
-    def test_creates_expected_files_for_each_template(self):
-        expected_files = {
-            "statichtml": "index.html",
-            "nodejs": "src/index.js",
-            "react": "src/main.jsx",
-            "rust": "src/main.rs",
-            "cpp": "src/main.cpp",
-            "c": "src/main.c",
-            "python": "main.py",
-            "lua": "main.lua",
-            "github": ".github/PULL_REQUEST_TEMPLATE.md",
-        }
-        for template, expected_file in expected_files.items():
-            with self.subTest(template=template):
-                with tempfile.TemporaryDirectory() as temporary_directory:
-                    destination = Path(temporary_directory)
-
-                    create_template(template, destination)
-
-                    self.assertTrue((destination / expected_file).is_file())
-
     def test_creates_static_site_structure(self):
         with tempfile.TemporaryDirectory() as temporary_directory:
             destination = Path(temporary_directory)
@@ -50,6 +29,11 @@ class TemplateCliTests(unittest.TestCase):
             self.assertTrue((destination / "css" / "style.css").is_file())
             self.assertTrue((destination / "js" / "script.js").is_file())
             self.assertTrue((destination / "images").is_dir())
+            self.assertTrue((destination / "images" / "README.md").is_file())
+            self.assertEqual(
+                (destination / "favicon.ico").read_bytes(),
+                (TEMPLATES["statichtml"] / "favicon.ico").read_bytes(),
+            )
             self.assertIn(
                 'href="css/style.css"',
                 (destination / "index.html").read_text(encoding="utf-8"),
