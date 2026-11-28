@@ -1,0 +1,25 @@
+labels: ["Template Addition", "source:ui"]
+body:
+    - type: dropdown
+      attributes:
+        label: "🏷️ Discussion Type"
+        description: What would you like to discuss?
+        options:
+          - Suggestion for an addition
+          - Help using a template
+          - Other
+      validations:
+        required: true
+    - type: textarea
+      id: conversation
+      attributes:
+        label: Hi everyone,
+        description:
+      validations:
+        required: true
+    - type: markdown
+      attributes:
+          value: |
+            #### Before you submit
+            * Remember to mark an [answer as "solved"](https://docs.github.com/en/discussions/collaborating-with-your-community-using-discussions/participating-in-a-discussion#marking-a-comment-as-an-answer) to help others with similar questions. ✅
+            * Double check no one else has posted anything similar
