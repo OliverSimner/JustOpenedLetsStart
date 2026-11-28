@@ -29,6 +29,7 @@ The static HTML template creates `index.html`, `css/style.css`,
 `js/script.js`, and an `images` folder. Existing files are left untouched.
 Replace `.` with another path to create the starter elsewhere. Run
 `jols --help` to see the available options.
+Run `jols -v` to print the installed version.
 
 The GitHub Actions workflow runs tests for pull requests and published
 releases, then builds and checks the package. To run it for a release, publish

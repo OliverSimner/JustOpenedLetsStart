@@ -1,11 +1,24 @@
+from contextlib import redirect_stdout
+from io import StringIO
 import tempfile
 import unittest
 from pathlib import Path
 
-from jols.jols import TEMPLATES, create_static_html, create_template
+from jols.jols import TEMPLATES, create_static_html, create_template, main
 
 
-class CreateStaticHtmlTests(unittest.TestCase):
+class TemplateCliTests(unittest.TestCase):
+    def test_version_option_reports_current_version(self):
+        for option in ("-v", "--version"):
+            with self.subTest(option=option):
+                output = StringIO()
+                with redirect_stdout(output):
+                    with self.assertRaises(SystemExit) as exception:
+                        main([option])
+
+                self.assertEqual(exception.exception.code, 0)
+                self.assertEqual(output.getvalue(), "jols 1.0\n")
+
     def test_creates_expected_files_for_each_template(self):
         expected_files = {
             "statichtml": "index.html",

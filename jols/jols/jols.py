@@ -2,6 +2,9 @@ import argparse
 from pathlib import Path
 
 
+__version__ = "1.0"
+
+
 TEMPLATES = {
     "statichtml": {
         "index.html": """<!DOCTYPE html>
@@ -279,6 +282,12 @@ def create_static_html(destination):
 def main(argv=None):
     parser = argparse.ArgumentParser(
         description="Create starter files for a project."
+    )
+    parser.add_argument(
+        "-v",
+        "--version",
+        action="version",
+        version="jols {}".format(__version__),
     )
     template_options = parser.add_mutually_exclusive_group()
     template_options.add_argument(
