@@ -32,5 +32,23 @@ Replace `.` with another path to create the starter elsewhere. Run
 Run `jols -v` to print the installed version.
 
 The GitHub Actions workflow runs tests for pull requests and published
-releases, then builds and checks the package. To run it for a release, publish
-a GitHub Release from the repository's **Releases** page.
+releases, then builds and checks the package. On a published release it also
+uploads the distributions to PyPI using trusted publishing (no PyPI API token
+is stored in GitHub).
+
+To publish, create a GitHub environment named `pypi`, register the repository
+as a PyPI trusted publisher, and publish a GitHub Release. After the first
+release, install the package with:
+
+```text
+pip install jols
+```
+
+### First PyPI release
+
+1. In GitHub repository settings, create an environment named `pypi`.
+2. On PyPI's **Publishing** page, add a pending GitHub publisher for project
+   `jols`, owner `OliverSimner`, repository `JustOpenedLetsStart`, workflow
+   `release-checks.yml`, and environment `pypi`.
+3. Publish a GitHub Release with the tag `v1.0`. The workflow tests and builds
+   the package, then publishes it to PyPI using OIDC.
