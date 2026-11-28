@@ -1,0 +1,69 @@
+import tempfile
+import unittest
+from pathlib import Path
+
+from jols.jols import TEMPLATES, create_static_html, create_template
+
+
+class CreateStaticHtmlTests(unittest.TestCase):
+    def test_creates_expected_files_for_each_template(self):
+        expected_files = {
+            "statichtml": "index.html",
+            "nodejs": "src/index.js",
+            "react": "src/main.jsx",
+            "rust": "src/main.rs",
+            "cpp": "src/main.cpp",
+            "c": "src/main.c",
+            "python": "main.py",
+            "lua": "main.lua",
+            "github": ".github/PULL_REQUEST_TEMPLATE.md",
+        }
+        for template, expected_file in expected_files.items():
+            with self.subTest(template=template):
+                with tempfile.TemporaryDirectory() as temporary_directory:
+                    destination = Path(temporary_directory)
+
+                    create_template(template, destination)
+
+                    self.assertTrue((destination / expected_file).is_file())
+
+    def test_creates_static_site_structure(self):
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            destination = Path(temporary_directory)
+
+            create_static_html(destination)
+
+            self.assertTrue((destination / "index.html").is_file())
+            self.assertTrue((destination / "css" / "style.css").is_file())
+            self.assertTrue((destination / "js" / "script.js").is_file())
+            self.assertTrue((destination / "images").is_dir())
+            self.assertIn(
+                'href="css/style.css"',
+                (destination / "index.html").read_text(encoding="utf-8"),
+            )
+
+    def test_does_not_overwrite_existing_files(self):
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            destination = Path(temporary_directory)
+            index_file = destination / "index.html"
+            index_file.write_text("keep this", encoding="utf-8")
+
+            create_static_html(destination)
+
+            self.assertEqual(index_file.read_text(encoding="utf-8"), "keep this")
+
+    def test_creates_each_supported_template(self):
+        for template in TEMPLATES:
+            with self.subTest(template=template):
+                with tempfile.TemporaryDirectory() as temporary_directory:
+                    destination = Path(temporary_directory)
+
+                    create_template(template, destination)
+
+                    self.assertTrue(
+                        any(path.is_file() for path in destination.rglob("*"))
+                    )
+
+
+if __name__ == "__main__":
+    unittest.main()
