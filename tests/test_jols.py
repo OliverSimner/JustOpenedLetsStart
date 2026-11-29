@@ -4,7 +4,12 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from jols.jols import TEMPLATES, create_static_html, create_template, main
+from jols.jols import (
+    TEMPLATES,
+    create_static_html,
+    create_template,
+    main,
+)
 
 
 class TemplateCliTests(unittest.TestCase):
@@ -59,6 +64,19 @@ class TemplateCliTests(unittest.TestCase):
 
                     self.assertTrue(
                         any(path.is_file() for path in destination.rglob("*"))
+                    )
+
+    def test_github_option_creates_github_starter_files(self):
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            destination = Path(temporary_directory)
+
+            self.assertEqual(main(["--github", str(destination)]), 0)
+
+            for name in (".env", ".gitignore", "LICENSE", "README.md"):
+                with self.subTest(name=name):
+                    self.assertEqual(
+                        (destination / name).read_bytes(),
+                        (TEMPLATES["github"] / name).read_bytes(),
                     )
 
 

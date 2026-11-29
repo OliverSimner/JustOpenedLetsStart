@@ -5,7 +5,10 @@ from pathlib import Path
 
 __version__ = "1.0"
 TEMPLATE_ROOT = Path(__file__).parent / "templates"
-TEMPLATES = {"statichtml": TEMPLATE_ROOT / "statichtml"}
+TEMPLATES = {
+    "statichtml": TEMPLATE_ROOT / "statichtml",
+    "github": TEMPLATE_ROOT / "github",
+}
 
 
 def create_template(template, destination):
@@ -39,6 +42,10 @@ def create_static_html(destination):
     create_template("statichtml", destination)
 
 
+def create_github(destination):
+    create_template("github", destination)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(
         description="Create starter files for a project."
@@ -56,6 +63,13 @@ def main(argv=None):
         action="store_const",
         const="statichtml",
         help="create a static HTML, CSS, JavaScript, and images starter",
+    )
+    template_options.add_argument(
+        "--github",
+        dest="template",
+        action="store_const",
+        const="github",
+        help="create a GitHub starter with repository files",
     )
     parser.add_argument(
         "directory",
