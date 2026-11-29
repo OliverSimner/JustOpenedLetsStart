@@ -22,7 +22,7 @@ class TemplateCliTests(unittest.TestCase):
                         main([option])
 
                 self.assertEqual(exception.exception.code, 0)
-                self.assertEqual(output.getvalue(), "jols 1.0\n")
+                self.assertEqual(output.getvalue(), "jols 1.0.1\n")
 
     def test_creates_static_site_structure(self):
         with tempfile.TemporaryDirectory() as temporary_directory:
@@ -33,8 +33,6 @@ class TemplateCliTests(unittest.TestCase):
             self.assertTrue((destination / "index.html").is_file())
             self.assertTrue((destination / "css" / "style.css").is_file())
             self.assertTrue((destination / "js" / "script.js").is_file())
-            self.assertTrue((destination / "images").is_dir())
-            self.assertTrue((destination / "images" / "README.md").is_file())
             self.assertEqual(
                 (destination / "favicon.ico").read_bytes(),
                 (TEMPLATES["statichtml"] / "favicon.ico").read_bytes(),

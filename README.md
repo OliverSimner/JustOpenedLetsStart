@@ -1,5 +1,5 @@
 # JustOpenedLetsStart
-JustOpenedLetsStart (JOLS) is a template manager that helps you start coding without repeatedly creating the same files.
+JustOpenedLetsStart (JOLS) is a command-line template manager that helps you start coding without repeatedly creating the same files.
 
 ## Installation
 

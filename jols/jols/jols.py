@@ -3,7 +3,7 @@ import shutil
 from pathlib import Path
 
 
-__version__ = "1.0"
+__version__ = "1.0.1"
 TEMPLATE_ROOT = Path(__file__).parent / "templates"
 TEMPLATES = {
     "statichtml": TEMPLATE_ROOT / "statichtml",
@@ -62,7 +62,7 @@ def main(argv=None):
         dest="template",
         action="store_const",
         const="statichtml",
-        help="create a static HTML, CSS, JavaScript, and images starter",
+        help="create a static HTML, CSS, and JavaScript starter",
     )
     template_options.add_argument(
         "--github",
